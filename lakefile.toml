@@ -1,6 +1,11 @@
 name = "hua-cubic-sixth-moment"
+defaultTargets = ["HuaCubicSixthMoment"]
 
 [[require]]
 name = "mathlib"
 scope = "leanprover-community"
 rev = "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
+
+[[lean_lib]]
+name = "HuaCubicSixthMoment"
+roots = ["HuaCubicSixthMoment.CountBounds", "HuaCubicSixthMoment.CubicDifferenceDivisor", "HuaCubicSixthMoment.DirichletGrouping", "HuaCubicSixthMoment.DivisorBound", "HuaCubicSixthMoment.EighthMomentBound", "HuaCubicSixthMoment.EighthMomentCos", "HuaCubicSixthMoment.FourthMomentAssembly", "HuaCubicSixthMoment.FourthMomentBound", "HuaCubicSixthMoment.MomentIdentity", "HuaCubicSixthMoment.QuadraticGaussSum", "HuaCubicSixthMoment.SixthMoment", "HuaCubicSixthMoment.WeylDifferencing", "HuaCubicSixthMoment.WeylFourthMoment", "HuaCubicSixthMoment.WeylGeometric", "HuaCubicSixthMoment.WeylLowerBound", "HuaCubicSixthMoment.WeylPhaseEquiv", "HuaCubicSixthMoment.WeylSecondDiff", "HuaCubicSixthMoment.WeylShiftBound"]

@@ -27,7 +27,9 @@ theorem sixth_moment_le (ε : ℝ) (hε : 0 < ε) :
 * 18 files, ≈8,980 lines, **no `sorry`/`admit`/`axiom`/`opaque`/`native_decide`**.
 * `#print axioms` on every top-level theorem gives exactly
   `[propext, Classical.choice, Quot.sound]`.
-* Every file was compiled individually (see *Building*); all 18 return exit code 0.
+* The whole library builds with `lake build` (18 targets, `Build completed
+  successfully (18286 jobs)`), and each file also compiles on its own; see
+  *Building*.
 
 **Scope.** This is the unconditional $N^{7/2+\varepsilon}$ bound. It is **not** the
 critical exponent $N^{3+\varepsilon}$ (Henriot–Hughes, *Math. Ann.* 372 (2018),
@@ -64,24 +66,33 @@ few definitions it needs, so every row of the table can be read on its own.
 
 ## Building
 
-The files are independent (no cross-imports): each does `import Mathlib` and
-re-derives the few definitions it needs. So there is no library target; you
-compile the file you care about.
-
 ```bash
-lake exe cache get                 # once, prebuilt Mathlib oleans
-lake env lean HuaCubicSixthMoment/SixthMoment.lean   # final theorem
+lake exe cache get    # once: prebuilt Mathlib oleans
+lake build            # builds all 18 files as library targets
 ```
 
-To check everything:
+The whole library has been built from scratch with this sequence on
+Ubuntu 24.04 (WSL 2) with Lean `v4.36.0` and the pinned Mathlib
+(`Build completed successfully (18286 jobs)`).
+
+The files are also independent of each other (no cross-imports): each does
+`import Mathlib` and re-derives the few definitions it needs, so a single file
+can be checked alone:
+
+```bash
+lake env lean HuaCubicSixthMoment/SixthMoment.lean   # final theorem, ~35 s
+```
+
+If your Mathlib oleans were built outside this project and are reused through a
+junction/symlink (a common Windows trick to avoid downloading them twice),
+Lake's library target may fail while reading `Mathlib/…/*.olean.private`.
+That is an environment artefact, not a source error: fall back to compiling the
+files one by one with
 
 ```bash
 bash verify.sh        # Linux / macOS / WSL
 pwsh -File verify.ps1 # Windows
 ```
-
-Each of the 18 files compiles in well under a minute on a machine with a warm
-Mathlib cache (the largest, `SixthMoment.lean`, takes about 35 s).
 
 ## Prior art and attribution
 
