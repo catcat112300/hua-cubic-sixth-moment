@@ -2,11 +2,15 @@
 
 A self-contained formalisation of
 
-$$\int_0^1 \Big|\sum_{n\le N} e(\alpha n^3)\Big|^6\,d\alpha \;\ll_\varepsilon\; N^{7/2+\varepsilon},$$
+```math
+\int_0^1 \Big|\sum_{n\le N} e(\alpha n^3)\Big|^6\,d\alpha \;\ll_\varepsilon\; N^{7/2+\varepsilon},
+```
 
-i.e. the $k=3$ case of Hua's lemma (Hua, 1938), equivalently
+i.e. the $k=3$ case of Hua's lemma (Hua, 1938), equivalently the count of solutions of the additively cubic equation is
 
-$$\#\{(x,y,z,x',y',z')\in[1,N]^6 : x^3+y^3+z^3 = x'^3+y'^3+z'^3\}\ \ll_\varepsilon\ N^{7/2+\varepsilon}.$$
+```math
+\bigl|\{(x,y,z,x',y',z')\in[1,N]^6 : x^3+y^3+z^3 = x'^3+y'^3+z'^3\}\bigr| \;\ll_\varepsilon\; N^{7/2+\varepsilon}.
+```
 
 The formal statement (`HuaCubicSixthMoment.SixthMoment.sixth_moment_le`):
 
